@@ -37,8 +37,12 @@ bc_pm25_episodes/
 │   ├── run_one.py
 │   ├── results/             # benchmark.json / benchmark.md
 │   └── output/              # per-run result CSVs (git-ignored)
+├── model/               # episode classifier (logistic regression, PyTorch)
+│   ├── train.py             # trains and evaluates the classifier
+│   └── results/             # model_summary.{json,md}, eval_arrays.npz
 ├── charts/              # figures for the write-up (matplotlib, PNG + SVG)
-│   ├── make_charts.py       # Section XX figures from the result summaries
+│   ├── make_charts.py       # episode trend, region and benchmark figures
+│   ├── model_charts.py      # episode-classifier ROC and coefficient figure
 │   ├── episode_timeseries.py, episode_refinements.py   # trend + refinement charts
 │   ├── style.py, data.py    # shared palette/defaults and data loader
 │   └── figures/             # generated PNG + SVG
@@ -54,6 +58,7 @@ See [`cleaning/README.md`](cleaning/README.md),
 |---|---|---|
 | `cleaning/` | Data prep, episode detection and analysis (steps 1-14) | cleaned data in `output/` (git-ignored), summaries in `results/` |
 | `experiment/` | Scalability experiment, pandas vs PySpark | `experiment/results/benchmark.{json,md}` |
+| `model/` | Episode classifier predicting episode days from weather (PyTorch) | `model/results/model_summary.{json,md}` |
 | `charts/` | Figures for the write-up (matplotlib, PNG + SVG) | images in `charts/figures/` |
 | `data/` | Raw dataset you download | — (git-ignored) |
 
@@ -141,6 +146,23 @@ Both pipelines are in place. The benchmark here was run on a single machine in
 local mode, so treat the scalability numbers as a single-machine snapshot rather
 than a cluster result.
 
+## Episode classifier
+
+`model/` trains a logistic-regression classifier (PyTorch) that predicts episode
+days from weather and season, which turns the weather association of RQ2 into a
+predictive test.
+
+```
+cd model
+pip install -r requirements.txt
+python3 train.py
+```
+
+It reads one cleaning output (`cleaning/output/daily_weather_episode_2015_2024.csv.gz`)
+and writes `model/results/model_summary.{json,md}` and `eval_arrays.npz`. The ROC
+and coefficient figure is built separately by `charts/model_charts.py`. See
+[`model/README.md`](model/README.md) for details.
+
 ## What is and is not committed
 
 Committed: all source code, the per-step result summaries under `results/`, and
@@ -155,8 +177,10 @@ OS files. See [`.gitignore`](.gitignore).
 - Data preparation and cleaning: complete.
 - Episode detection (national threshold and station percentile), agreement,
   descriptive statistics, weather association and correlation: complete.
-- Scalability experiment: both pipelines in place; benchmark run on a single
-  machine (full multi-size sweep still to come).
+- Scalability experiment: both pipelines in place, benchmark run on a single
+  machine across 1 to 10 year input sizes.
+- Episode classifier: trained and evaluated (weather and season predict episode
+  days at ROC-AUC about 0.79).
 - Visualization and the figures in `charts/`: complete.
 - Interpretation and the final report: in progress.
 
