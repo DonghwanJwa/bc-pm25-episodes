@@ -5,7 +5,10 @@
   ],
   "skipped": [],
   "sizes": [
-    1
+    1,
+    3,
+    5,
+    10
   ],
   "runs": [
     {
@@ -14,8 +17,8 @@
       "station_days": 23491,
       "episode_days": 157,
       "compute_seconds": 0.78,
-      "wall_seconds": 0.87,
-      "peak_memory_mb": 226.8,
+      "wall_seconds": 0.86,
+      "peak_memory_mb": 225.0,
       "result_csv": "/Users/donghwanjwa/Projects/bc_air_pollution/PM25_Episodes/experiment/output/pandas_1.csv"
     },
     {
@@ -23,10 +26,70 @@
       "size_years": 1,
       "station_days": 23491,
       "episode_days": 157,
-      "compute_seconds": 5.38,
-      "wall_seconds": 5.87,
-      "peak_memory_mb": 1081.5,
+      "compute_seconds": 6.7,
+      "wall_seconds": 7.22,
+      "peak_memory_mb": 1079.9,
       "result_csv": "/Users/donghwanjwa/Projects/bc_air_pollution/PM25_Episodes/experiment/output/spark_1.csv"
+    },
+    {
+      "engine": "pandas",
+      "size_years": 3,
+      "station_days": 70690,
+      "episode_days": 1416,
+      "compute_seconds": 2.23,
+      "wall_seconds": 2.38,
+      "peak_memory_mb": 641.5,
+      "result_csv": "/Users/donghwanjwa/Projects/bc_air_pollution/PM25_Episodes/experiment/output/pandas_3.csv"
+    },
+    {
+      "engine": "spark",
+      "size_years": 3,
+      "station_days": 70689,
+      "episode_days": 1416,
+      "compute_seconds": 5.77,
+      "wall_seconds": 6.3,
+      "peak_memory_mb": 1539.7,
+      "result_csv": "/Users/donghwanjwa/Projects/bc_air_pollution/PM25_Episodes/experiment/output/spark_3.csv"
+    },
+    {
+      "engine": "pandas",
+      "size_years": 5,
+      "station_days": 115126,
+      "episode_days": 2231,
+      "compute_seconds": 3.53,
+      "wall_seconds": 3.71,
+      "peak_memory_mb": 983.9,
+      "result_csv": "/Users/donghwanjwa/Projects/bc_air_pollution/PM25_Episodes/experiment/output/pandas_5.csv"
+    },
+    {
+      "engine": "spark",
+      "size_years": 5,
+      "station_days": 115125,
+      "episode_days": 2231,
+      "compute_seconds": 6.27,
+      "wall_seconds": 6.85,
+      "peak_memory_mb": 1567.2,
+      "result_csv": "/Users/donghwanjwa/Projects/bc_air_pollution/PM25_Episodes/experiment/output/spark_5.csv"
+    },
+    {
+      "engine": "pandas",
+      "size_years": 10,
+      "station_days": 220965,
+      "episode_days": 4281,
+      "compute_seconds": 6.89,
+      "wall_seconds": 7.18,
+      "peak_memory_mb": 1554.9,
+      "result_csv": "/Users/donghwanjwa/Projects/bc_air_pollution/PM25_Episodes/experiment/output/pandas_10.csv"
+    },
+    {
+      "engine": "spark",
+      "size_years": 10,
+      "station_days": 220965,
+      "episode_days": 4281,
+      "compute_seconds": 8.89,
+      "wall_seconds": 9.55,
+      "peak_memory_mb": 1742.8,
+      "result_csv": "/Users/donghwanjwa/Projects/bc_air_pollution/PM25_Episodes/experiment/output/spark_10.csv"
     }
   ],
   "result_match": [
@@ -36,6 +99,27 @@
       "b": "spark",
       "match": true,
       "detail": "23,491 shared station-days, 0 episode-label diffs, 0+0 boundary-only days"
+    },
+    {
+      "size": 3,
+      "a": "pandas",
+      "b": "spark",
+      "match": false,
+      "detail": "70,689 shared station-days, 0 episode-label diffs, 1+0 boundary-only days"
+    },
+    {
+      "size": 5,
+      "a": "pandas",
+      "b": "spark",
+      "match": false,
+      "detail": "115,125 shared station-days, 0 episode-label diffs, 1+0 boundary-only days"
+    },
+    {
+      "size": 10,
+      "a": "pandas",
+      "b": "spark",
+      "match": false,
+      "detail": "220,964 shared station-days, 0 episode-label diffs, 1+1 boundary-only days"
     }
   ]
 }

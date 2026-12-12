@@ -1,0 +1,42 @@
+{
+  "model": "logistic regression (PyTorch, single linear layer)",
+  "task": "binary classification of episode day (national 27 ug/m3)",
+  "features": [
+    "temp_c",
+    "wspd_ms",
+    "rh_pct",
+    "season_Spring",
+    "season_Summer",
+    "season_Fall"
+  ],
+  "n_rows_complete_cases": 74572,
+  "n_train": 59657,
+  "n_test": 14915,
+  "episode_rate_overall": 0.0251,
+  "test_positives": 375,
+  "epochs": 400,
+  "learning_rate": 0.05,
+  "pos_weight": 38.82,
+  "metrics": {
+    "accuracy": 0.6714,
+    "precision": 0.0554,
+    "recall": 0.752,
+    "f1": 0.1032,
+    "roc_auc": 0.7863
+  },
+  "confusion_matrix": {
+    "tn": 9732,
+    "fp": 4808,
+    "fn": 93,
+    "tp": 282
+  },
+  "coefficients_standardized": {
+    "temp_c": -0.18931753933429718,
+    "wspd_ms": -0.9168968796730042,
+    "rh_pct": -0.7143363356590271,
+    "season_Spring": -1.0889418125152588,
+    "season_Summer": 0.7232775688171387,
+    "season_Fall": 0.4942939281463623
+  },
+  "bias": -0.569
+}
