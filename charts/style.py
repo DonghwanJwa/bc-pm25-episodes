@@ -81,7 +81,7 @@ def fig_title(fig, text, subtitle=None):
     fig.suptitle(text, x=0.012, y=0.975, ha="left", fontsize=13.5,
                  fontweight="bold", color=INK)
     if subtitle:
-        fig.text(0.012, 0.90, subtitle, fontsize=9.5, color=MUTED, ha="left")
+        fig.text(0.012, 0.88, subtitle, fontsize=9.5, color=MUTED, ha="left")
 
 
 def save_fig(fig, name, outdir=None):

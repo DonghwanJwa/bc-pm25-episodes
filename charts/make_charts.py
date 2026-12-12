@@ -1,4 +1,4 @@
-"""Generate the Section XX figures with matplotlib.
+"""Generate the figures for episodes and benchmarks with matplotlib.
 
 Each function builds one figure from the committed result summaries and returns
 the saved file paths. `main()` builds all of them into charts/figures/ as PNG
@@ -42,7 +42,7 @@ def chart_year():
     ax.grid(axis="x", visible=False)
     style.despine(ax)
 
-    fig.tight_layout(rect=(0, 0, 1, 0.82))
+    fig.tight_layout(rect=(0, 0, 1, 0.88))
     style.fig_title(fig, f"BC PM2.5 episode days by year ({window})",
                     f"Episode day = 24-hour mean above the national {thr} ug/m3 level.")
     return style.save_fig(fig, "episodes_by_year")

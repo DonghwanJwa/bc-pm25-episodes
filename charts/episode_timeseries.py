@@ -1,4 +1,4 @@
-"""PM2.5 time-series line charts, kept separate from make_charts.py.
+"""PM2.5 time-series line charts.
 
 These answer one question: does PM2.5 actually spike into peaks, and how do the
 peaks sit against the 27 ug/m3 national episode level? Two views:
@@ -75,7 +75,7 @@ def chart_month(year=2024):
     _draw(ax, range(1, 13), stat["mean"].round(1), stat["p95"].round(1), "Month")
     ax.set_xticks(range(1, 13))
     ax.set_xticklabels(MONTHS)
-    fig.tight_layout(rect=(0, 0, 1, 0.84))
+    fig.tight_layout(rect=(0, 0, 1, 0.88))
     style.fig_title(fig, f"Monthly PM2.5 in {year} (1-year slice)",
                     "Daily 24-hour mean across stations. Summer peak is the "
                     "wildfire-smoke season.")
@@ -92,7 +92,7 @@ def chart_year():
     fig, ax = plt.subplots(figsize=(8.0, 4.4))
     _draw(ax, years, stat["mean"].round(1), stat["p95"].round(1), "Year")
     ax.set_xticks(years)
-    fig.tight_layout(rect=(0, 0, 1, 0.84))
+    fig.tight_layout(rect=(0, 0, 1, 0.88))
     style.fig_title(fig, f"Yearly PM2.5, {years[0]} to {years[-1]} (10-year slice)",
                     "Daily 24-hour mean across stations. Wildfire years push the "
                     "peak toward the episode level.")

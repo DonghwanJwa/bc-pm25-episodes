@@ -104,12 +104,12 @@ def chart():
     )
     style.despine(ax2)
 
-    fig.tight_layout(rect=(0, 0, 1, 0.80))
+    fig.tight_layout(rect=(0, 0, 1, 0.82))
     if style.SHOW_TITLES:
         ax1.set_title("Persistence (event duration)", loc="left", pad=6, fontsize=11.5)
         ax2.set_title("Season of flagged days", loc="left", pad=6, fontsize=11.5)
     style.fig_title(fig, "Episode definition refinements (2015 to 2024)",
-                    "Most events are short but most episode days are sustained; the "
+                    "Most events are short but most episode days are sustained. The "
                     "fixed threshold and the seasonal anomaly peak in opposite seasons.")
     return style.save_fig(fig, "episode_refinements")
 
