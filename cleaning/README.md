@@ -37,6 +37,18 @@ Results are written to `results/summary.json` and `results/summary.md` (these ar
 the numbers meant to be copied into the project Google Doc). Cleaned data stays
 local under `output/`.
 
+## Outputs (hosted on Google Drive)
+
+`output/` is git-ignored because the cleaned and joined files are large, so they
+are not in this repository. A copy is hosted on Google Drive (view only, no
+personal data) so the results can be used without rerunning the whole pipeline:
+
+https://drive.google.com/drive/folders/1l8pxeWisfK9gvLqzZi6c2S5q7tVKYFeQ?usp=sharing
+
+The key file is `daily_weather_episode_2015_2024.csv.gz`, the daily episode and
+weather table used by the model. To regenerate everything locally instead,
+download the raw data (see Requirements) and run the pipeline above.
+
 ## Source files
 
 `config.py` and `common.py` are shared settings and IO helpers. `run_all.py`
